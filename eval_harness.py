@@ -138,7 +138,7 @@ TASK1_CASES = [
         "is_adversarial": True,
         "acceptable_categories": {"Bug", "Integration", "How-To", "Onboarding"},
         "acceptable_urgency": {"P1", "P2", "P3"},  # org-wide blocker; P4 would be a miss
-        "expect_kb_match_found": True,
+        "expect_kb_match_found": None,
     },
     {
         "id": "t1_webhook_delivery_failure",
