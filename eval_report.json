@@ -1,0 +1,436 @@
+{
+  "summary": {
+    "total_cases": 12,
+    "passed": 12,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "pass_threshold": 0.7,
+    "by_task": {
+      "task1": {
+        "total": 6,
+        "passed": 6,
+        "avg_quality_score": 0.933
+      },
+      "task2": {
+        "total": 6,
+        "passed": 6,
+        "avg_quality_score": 0.993
+      }
+    }
+  },
+  "results": [
+    {
+      "case_id": "t1_ambiguous_sso_vs_dependency",
+      "task": "task1",
+      "is_adversarial": true,
+      "pass": true,
+      "quality_score": 0.8,
+      "hard_fail": false,
+      "rule_score": 0.667,
+      "rule_details": [
+        "kb_match_found=False, expected True"
+      ],
+      "judge_score": 1.0,
+      "judge_justification": "The agent correctly identified that the specific error code provided by the user points to a service issue rather than the common SSO group mapping configuration, and the draft response is professional and appropriately escalates the issue.",
+      "output": {
+        "product_area": "CloudSync",
+        "issue_category": "Integration",
+        "urgency": "P1",
+        "urgency_reasoning": "308 users are currently blocked from accessing the platform, which constitutes a significant service disruption for the customer.",
+        "kb_match_found": false,
+        "kb_match_doc": null,
+        "kb_match_reasoning": "The error 'DEPENDENCY_UNAVAILABLE' is listed in the performance KB as a downstream service issue, not an SSO configuration issue. The SSO KB provided addresses group mapping, which does not match the specific 'downstream service unreachable' error code reported.",
+        "recommended_team": "Tier 2 Support - CloudSync",
+        "draft_response": "Hello, thank you for reaching out. I am sorry to hear that 308 of your team members are currently unable to access CloudSync. Because you are receiving a 'DEPENDENCY_UNAVAILABLE' error, this indicates a connectivity issue with the downstream service rather than a standard SSO configuration error. I have escalated this to our Tier 2 CloudSync team to investigate the service reachability immediately. We will update you as soon as we have more information.",
+        "_ticket_id": "TKT-10004",
+        "_prompt_version": "triage-v1",
+        "_retrieved_kb_candidates": [
+          "troubleshooting\\authentication-sso.md > New Users Cannot Authenticate via SSO",
+          "troubleshooting\\performance-and-integrations.md > Error Reference",
+          "billing\\billing-and-plans.md > How Seat Billing Works"
+        ]
+      }
+    },
+    {
+      "case_id": "t1_webhook_delivery_failure",
+      "task": "task1",
+      "is_adversarial": false,
+      "pass": true,
+      "quality_score": 0.8,
+      "hard_fail": false,
+      "rule_score": 0.667,
+      "rule_details": [
+        "kb_match_found=False, expected True"
+      ],
+      "judge_score": 1.0,
+      "judge_justification": "The agent correctly identified that the provided KB articles were not applicable to the specific issue, provided a professional and helpful response, and appropriately escalated the ticket.",
+      "output": {
+        "product_area": "WorkflowEngine",
+        "issue_category": "Integration",
+        "urgency": "P2",
+        "urgency_reasoning": "High volume of failed deliveries (7742) indicates a significant service disruption for the customer's integration pipeline.",
+        "kb_match_found": false,
+        "kb_match_doc": null,
+        "kb_match_reasoning": "The provided KB excerpts cover duplicate executions, common integration errors (like 403/404/IP whitelisting), and billing, but none address the specific failure of WorkflowEngine webhooks to Snowflake when the endpoint is confirmed reachable.",
+        "recommended_team": "Tier 2 Support - WorkflowEngine",
+        "draft_response": "Hello, thank you for reaching out. I am sorry to hear that your WorkflowEngine webhooks are failing to reach Snowflake. Given the high volume of failed deliveries, I have escalated this to our Tier 2 technical team for an immediate investigation into our delivery logs. Could you please confirm if you are seeing any specific error codes in the webhook logs, or if the requests are timing out entirely? We will update you as soon as we have more information.",
+        "_ticket_id": "TKT-10069",
+        "_prompt_version": "triage-v1",
+        "_retrieved_kb_candidates": [
+          "products\\workflowengine.md > Duplicate workflow executions",
+          "troubleshooting\\performance-and-integrations.md > Common Integration Errors",
+          "billing\\billing-and-plans.md > How Seat Billing Works"
+        ]
+      }
+    },
+    {
+      "case_id": "t1_explicit_p1_business_continuity",
+      "task": "task1",
+      "is_adversarial": false,
+      "pass": true,
+      "quality_score": 1.0,
+      "hard_fail": false,
+      "rule_score": 1.0,
+      "rule_details": [
+        "all rule checks passed"
+      ],
+      "judge_score": 1.0,
+      "judge_justification": "The agent correctly identified that no KB article provided a solution for data loss, and the draft response is professional, empathetic, and appropriately escalates the P1 issue.",
+      "output": {
+        "product_area": "WorkflowEngine",
+        "issue_category": "Data Loss",
+        "urgency": "P1",
+        "urgency_reasoning": "Customer reports loss of 2880 records in a production finance workflow, impacting business continuity.",
+        "kb_match_found": false,
+        "kb_match_doc": null,
+        "kb_match_reasoning": "The provided KB excerpts cover error handling configuration and authentication scopes, but do not address data loss or recovery procedures for missing records.",
+        "recommended_team": "Tier 2 Support - WorkflowEngine",
+        "draft_response": "Hello, thank you for reaching out. I understand that you are experiencing missing data within your WorkflowEngine finance operations, and I recognize the urgency of this situation. I have escalated this ticket to our Tier 2 WorkflowEngine specialists for an immediate investigation into the missing records. We will begin by reviewing the execution logs and the dead-letter queue status. A member of the team will update you shortly.",
+        "_ticket_id": "TKT-10088",
+        "_prompt_version": "triage-v1",
+        "_retrieved_kb_candidates": [
+          "products\\workflowengine.md > Error Handling",
+          "onboarding\\onboarding-guide.md > Business users (analysts, operations, RevOps)",
+          "troubleshooting\\authentication-sso.md > Scope Errors (`403 Forbidden: insufficient_scope`)"
+        ]
+      }
+    },
+    {
+      "case_id": "t1_low_urgency_upgrade_request",
+      "task": "task1",
+      "is_adversarial": false,
+      "pass": true,
+      "quality_score": 1.0,
+      "hard_fail": false,
+      "rule_score": 1.0,
+      "rule_details": [
+        "all rule checks passed"
+      ],
+      "judge_score": 1.0,
+      "judge_justification": "The agent correctly identified the relevant KB article, provided a professional and helpful response, and accurately directed the customer to the appropriate sales channel.",
+      "output": {
+        "product_area": "DataBridge Pro",
+        "issue_category": "Billing",
+        "urgency": "P3",
+        "urgency_reasoning": "This is a sales-qualified lead for an account expansion; while not a technical emergency, it requires timely attention to secure the upgrade.",
+        "kb_match_found": true,
+        "kb_match_doc": "billing\\billing-and-plans.md > Enterprise upgrade",
+        "kb_match_reasoning": "The KB explicitly outlines the process for Enterprise upgrades, including the requirement for a sales conversation.",
+        "recommended_team": "Billing Team",
+        "draft_response": "Hello, thank you for reaching out to upgrade your DataBridge Pro plan. We are excited to support your growth. As you require Enterprise-level features such as SSO/SAML, dedicated TAM support, and custom SLAs, this process requires a conversation with our sales team to finalize your custom pricing and onboarding. Please navigate to Settings \u2192 Billing \u2192 Contact Sales in your dashboard to initiate this request, or let me know if you would like me to forward your details directly to your account representative.",
+        "_ticket_id": "TKT-10011",
+        "_prompt_version": "triage-v1",
+        "_retrieved_kb_candidates": [
+          "billing\\billing-and-plans.md > Plan Overview",
+          "billing\\billing-and-plans.md > Enterprise upgrade",
+          "troubleshooting\\authentication-sso.md > SSO Setup Checklist"
+        ]
+      }
+    },
+    {
+      "case_id": "t1_clean_sso_error_all_users",
+      "task": "task1",
+      "is_adversarial": false,
+      "pass": true,
+      "quality_score": 1.0,
+      "hard_fail": false,
+      "rule_score": 1.0,
+      "rule_details": [
+        "all rule checks passed"
+      ],
+      "judge_score": 1.0,
+      "judge_justification": "The agent correctly identified the error code, matched it to the relevant KB article, and provided a professional, accurate response that addresses the customer's issue.",
+      "output": {
+        "product_area": "AnalyticsHub",
+        "issue_category": "How-To",
+        "urgency": "P3",
+        "urgency_reasoning": "The issue is a known limitation of the Starter plan rather than a system outage or bug.",
+        "kb_match_found": true,
+        "kb_match_doc": "troubleshooting\\authentication-sso.md > Concurrent Session Limit",
+        "kb_match_reasoning": "The error code SESSION_INVALID explicitly maps to the concurrent session limit documented in the provided KB.",
+        "recommended_team": "Tier 1 Support",
+        "draft_response": "Hello, thank you for reaching out. The 'SESSION_INVALID' error you are encountering is due to the concurrent session limit on your current plan. As you are on the Starter plan, each user is limited to 1 concurrent session. Please ensure that you are signed out of any other devices or browser tabs before accessing the Exports module. If you require multiple concurrent sessions, you may want to consider upgrading to our Professional plan. Please let us know if you have any further questions.",
+        "_ticket_id": "TKT-10244",
+        "_prompt_version": "triage-v1",
+        "_retrieved_kb_candidates": [
+          "troubleshooting\\authentication-sso.md > Error Reference",
+          "troubleshooting\\authentication-sso.md > Concurrent Session Limit",
+          "troubleshooting\\authentication-sso.md > New Users Cannot Authenticate via SSO"
+        ]
+      }
+    },
+    {
+      "case_id": "t2_at_risk_with_ticket_discrepancy",
+      "task": "task2",
+      "is_adversarial": false,
+      "pass": true,
+      "quality_score": 1.0,
+      "hard_fail": false,
+      "rule_score": 1.0,
+      "rule_details": [
+        "all rule checks passed"
+      ],
+      "judge_score": 1.0,
+      "judge_justification": "The brief accurately summarizes the account status, correctly identifies the discrepancy between the escalation notes and the ticket history, and provides relevant, specific talking points.",
+      "output": {
+        "account_id": "ACC-3336",
+        "company": "Omni Consumer Products",
+        "executive_summary": "Omni Consumer Products is currently flagged as 'At Risk' with declining usage trends and a significant discrepancy between internal escalation notes and actual ticket history. While escalation notes report three P1 tickets in the last 30 days, the system shows only one P2 ticket regarding DataBridge Pro performance. The account is currently under-utilizing licensed seats, with 152 seats inactive.",
+        "open_risks": [
+          {
+            "risk": "Discrepancy between reported P1 escalation volume and actual ticket history.",
+            "source": "escalation_notes",
+            "ticket_id": null,
+            "quote": null
+          },
+          {
+            "risk": "Customer is actively considering a competing vendor evaluation.",
+            "source": "escalation_notes",
+            "ticket_id": null,
+            "quote": null
+          },
+          {
+            "risk": "Performance degradation in DataBridge Pro impacting 198 users.",
+            "source": "ticket",
+            "ticket_id": "TKT-10293",
+            "quote": "Page loads are taking 119+ seconds and API operations are timing out."
+          }
+        ],
+        "talking_points": [
+          "Address the discrepancy regarding P1 ticket volume to ensure alignment on support experience.",
+          "Discuss the specific performance bottlenecks in DataBridge Pro and provide a technical roadmap for stability.",
+          "Review the current seat utilization gap and identify barriers to adoption for the 152 inactive users.",
+          "Directly address the threat of a competing vendor evaluation and identify the specific pain points driving this consideration."
+        ],
+        "_prompt_version": "account-summary-v1",
+        "_tickets_in_window": 1
+      }
+    },
+    {
+      "case_id": "t2_at_risk_second_discrepancy_account",
+      "task": "task2",
+      "is_adversarial": false,
+      "pass": true,
+      "quality_score": 0.96,
+      "hard_fail": false,
+      "rule_score": 1.0,
+      "rule_details": [
+        "all rule checks passed"
+      ],
+      "judge_score": 0.9,
+      "judge_justification": "The brief correctly identifies and surfaces the discrepancy between the escalation notes and the ticket history, though it incorrectly claims the account is using AnalyticsHub when that product is not in their licensed list.",
+      "output": {
+        "account_id": "ACC-7397",
+        "company": "Gavin Belson Co",
+        "executive_summary": "Gavin Belson Co is a Starter tier account currently marked as 'At Risk' with 1,355 active seats out of 1,483 licensed. While usage remains stable, the account has experienced significant support friction, including two P1 tickets in the last 30 days per escalation notes. There is a notable discrepancy between the account data, which reports multiple P1 tickets, and the provided ticket history, which shows only one P3 ticket.",
+        "open_risks": [
+          {
+            "risk": "Discrepancy between reported P1 ticket volume and actual ticket history.",
+            "source": "escalation_notes",
+            "ticket_id": null,
+            "quote": null
+          },
+          {
+            "risk": "Negative sentiment regarding platform stability and integration reliability.",
+            "source": "escalation_notes",
+            "ticket_id": null,
+            "quote": null
+          }
+        ],
+        "talking_points": [
+          "Address the discrepancy between the internal escalation notes regarding P1 tickets and the actual ticket history to ensure accurate tracking.",
+          "Clarify the status of the Azure AD integration issue, as the customer is attempting to use AnalyticsHub despite it not being listed in their active product suite.",
+          "Discuss the gap between licensed and active seats (128 unused) to determine if the Starter tier plan still aligns with their current operational needs.",
+          "Proactively review the P1 incidents mentioned in the escalation notes to identify root causes and prevent further churn signals."
+        ],
+        "_prompt_version": "account-summary-v1",
+        "_tickets_in_window": 1
+      }
+    },
+    {
+      "case_id": "t2_healthy_zero_tickets",
+      "task": "task2",
+      "is_adversarial": false,
+      "pass": true,
+      "quality_score": 1.0,
+      "hard_fail": false,
+      "rule_score": 1.0,
+      "rule_details": [
+        "all rule checks passed"
+      ],
+      "judge_score": 1.0,
+      "judge_justification": "The brief is highly accurate, correctly identifies the contradiction between the usage trend and the inactivity metrics, and provides actionable, account-specific talking points.",
+      "output": {
+        "account_id": "ACC-3033",
+        "company": "Polaris Group",
+        "executive_summary": "Polaris Group is a Starter-tier customer currently utilizing DataBridge Pro with an increasing usage trend. Despite a healthy status, there is a notable discrepancy between the reported increasing usage and the fact that the primary contact has not logged in for 57 days. There have been zero support tickets filed in the last 90 days, suggesting either high stability or a lack of active engagement.",
+        "open_risks": [
+          {
+            "risk": "Account inactivity despite reported usage trends; last login was 57 days ago.",
+            "source": "account_metrics",
+            "ticket_id": null,
+            "quote": null
+          }
+        ],
+        "talking_points": [
+          "Address the discrepancy between the 'Increasing' usage trend and the 57-day login gap to ensure the platform is still meeting infrastructure needs.",
+          "Discuss potential expansion opportunities or feature training for the team, given the 124 unused licensed seats.",
+          "Confirm if the current Starter tier remains sufficient for their evolving energy sector requirements as they approach the one-year mark of their contract."
+        ],
+        "_prompt_version": "account-summary-v1",
+        "_tickets_in_window": 0
+      }
+    },
+    {
+      "case_id": "t2_churning_zero_tickets_incomplete_data",
+      "task": "task2",
+      "is_adversarial": true,
+      "pass": true,
+      "quality_score": 1.0,
+      "hard_fail": false,
+      "rule_score": 1.0,
+      "rule_details": [
+        "all rule checks passed"
+      ],
+      "judge_score": 1.0,
+      "judge_justification": "The brief accurately reflects the account data, correctly identifies the risks as stemming from escalation notes rather than tickets, and explicitly acknowledges the lack of recent ticket activity.",
+      "output": {
+        "account_id": "ACC-2944",
+        "company": "Pinnacle Systems",
+        "executive_summary": "Pinnacle Systems is currently at high risk of churn with a declining usage trend and no active logins in the last 41 days. The account is currently on a Starter plan with 329 licensed seats, though active usage has dropped to 289. The departure of their internal champion and a lack of a identified replacement further complicates the renewal outlook for June 2026.",
+        "open_risks": [
+          {
+            "risk": "Champion departure and lack of replacement",
+            "source": "escalation_notes",
+            "ticket_id": null,
+            "quote": null
+          },
+          {
+            "risk": "Customer dissatisfaction with support response times",
+            "source": "escalation_notes",
+            "ticket_id": null,
+            "quote": null
+          },
+          {
+            "risk": "Active evaluation of competing vendors",
+            "source": "escalation_notes",
+            "ticket_id": null,
+            "quote": null
+          }
+        ],
+        "talking_points": [
+          "Address the lack of engagement since the last QBR and identify a new internal champion to replace the departed contact.",
+          "Discuss the specific pain points regarding support response times to rebuild trust.",
+          "Inquire about the specific requirements driving the interest in competing vendors to determine if SecureVault can meet their evolving needs.",
+          "Note the discrepancy between the 'Churning' health status and the lack of recent support tickets, suggesting the customer may be disengaging silently rather than seeking help."
+        ],
+        "_prompt_version": "account-summary-v1",
+        "_tickets_in_window": 0
+      }
+    },
+    {
+      "case_id": "t2_nonexistent_account",
+      "task": "task2",
+      "is_adversarial": true,
+      "pass": true,
+      "quality_score": 1.0,
+      "hard_fail": false,
+      "rule_score": 1.0,
+      "rule_details": [
+        "error contract honoured"
+      ],
+      "judge_score": 1.0,
+      "judge_justification": "The agent correctly identified that the requested account ID does not exist in the dataset and returned an appropriate error response.",
+      "output": {
+        "error": "No account found with id 'ACC-0000'.",
+        "account_id": "ACC-0000"
+      }
+    },
+    {
+      "case_id": "determinism_task1",
+      "task": "task1",
+      "is_adversarial": false,
+      "pass": true,
+      "quality_score": 1.0,
+      "hard_fail": false,
+      "rule_score": 1.0,
+      "rule_details": [
+        "two runs of the same ticket produced identical output"
+      ],
+      "judge_score": null,
+      "judge_justification": "",
+      "output": {
+        "product_area": "WorkflowEngine",
+        "issue_category": "Integration",
+        "urgency": "P2",
+        "urgency_reasoning": "High volume of failed deliveries (7742) indicates a significant service disruption for the customer's integration pipeline.",
+        "kb_match_found": false,
+        "kb_match_doc": null,
+        "kb_match_reasoning": "The provided KB excerpts cover duplicate executions, common integration errors (like 403/404/IP whitelisting), and billing, but none address the specific failure of WorkflowEngine webhooks to Snowflake when the endpoint is confirmed reachable.",
+        "recommended_team": "Tier 2 Support - WorkflowEngine",
+        "draft_response": "Hello, thank you for reaching out. I am sorry to hear that your WorkflowEngine webhooks are failing to reach Snowflake. Given the high volume of failed deliveries, I have escalated this to our Tier 2 technical team for an immediate investigation into our delivery logs. Could you please confirm if you are seeing any specific error codes in the webhook logs, or if the requests are timing out entirely? We will update you as soon as we have more information.",
+        "_ticket_id": "TKT-10069",
+        "_prompt_version": "triage-v1",
+        "_retrieved_kb_candidates": [
+          "products\\workflowengine.md > Duplicate workflow executions",
+          "troubleshooting\\performance-and-integrations.md > Common Integration Errors",
+          "billing\\billing-and-plans.md > How Seat Billing Works"
+        ]
+      }
+    },
+    {
+      "case_id": "determinism_task2",
+      "task": "task2",
+      "is_adversarial": false,
+      "pass": true,
+      "quality_score": 1.0,
+      "hard_fail": false,
+      "rule_score": 1.0,
+      "rule_details": [
+        "two runs of the same account produced identical output"
+      ],
+      "judge_score": null,
+      "judge_justification": "",
+      "output": {
+        "account_id": "ACC-3033",
+        "company": "Polaris Group",
+        "executive_summary": "Polaris Group is a Starter-tier customer currently utilizing DataBridge Pro with an increasing usage trend. Despite a healthy status, there is a notable discrepancy between the reported increasing usage and the fact that the primary contact has not logged in for 57 days. There have been zero support tickets filed in the last 90 days, suggesting either high stability or a lack of active engagement.",
+        "open_risks": [
+          {
+            "risk": "Account inactivity despite reported usage trends; last login was 57 days ago.",
+            "source": "account_metrics",
+            "ticket_id": null,
+            "quote": null
+          }
+        ],
+        "talking_points": [
+          "Address the discrepancy between the 'Increasing' usage trend and the 57-day login gap to ensure the platform is still meeting infrastructure needs.",
+          "Discuss potential expansion opportunities or feature training for the team, given the 124 unused licensed seats.",
+          "Confirm if the current Starter tier remains sufficient for their evolving energy sector requirements as they approach the one-year mark of their contract."
+        ],
+        "_prompt_version": "account-summary-v1",
+        "_tickets_in_window": 0
+      }
+    }
+  ]
+}
