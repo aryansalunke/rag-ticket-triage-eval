@@ -31,3 +31,5 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python eval_harness.py
+          echo "=== RAW EVALUATION REPORT FROM CLOUD ==="
+          cat eval_report.json
