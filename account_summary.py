@@ -14,8 +14,7 @@ required so the eval harness (Task 3) gets reproducible results.
 Date anchoring: the dataset is frozen in early-to-mid 2026 (tickets span
 2026-02-20 to 2026-05-22), well before real "today". Anchoring "last 90
 days" to wall-clock time would return zero tickets for every account, so
-we anchor it to the dataset's own latest ticket timestamp instead. See
-DESIGN_NOTE.md for the full justification.
+we anchor it to the dataset's own latest ticket timestamp instead.
 """
 
 import os
