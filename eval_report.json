@@ -9,7 +9,7 @@
       "task1": {
         "total": 6,
         "passed": 6,
-        "avg_quality_score": 0.933
+        "avg_quality_score": 0.96
       },
       "task2": {
         "total": 6,
@@ -24,24 +24,24 @@
       "task": "task1",
       "is_adversarial": true,
       "pass": true,
-      "quality_score": 0.8,
+      "quality_score": 0.96,
       "hard_fail": false,
-      "rule_score": 0.667,
+      "rule_score": 1.0,
       "rule_details": [
-        "kb_match_found=False, expected True"
+        "all rule checks passed"
       ],
-      "judge_score": 1.0,
-      "judge_justification": "The agent correctly identified that the specific error code provided by the user points to a service issue rather than the common SSO group mapping configuration, and the draft response is professional and appropriately escalates the issue.",
+      "judge_score": 0.9,
+      "judge_justification": "The agent correctly identified that the specific error code points to a downstream issue rather than the common group mapping configuration, making the decision to escalate rather than force a KB match both honest and professional.",
       "output": {
         "product_area": "CloudSync",
         "issue_category": "Integration",
         "urgency": "P1",
-        "urgency_reasoning": "308 users are currently blocked from accessing the platform, which constitutes a significant service disruption for the customer.",
+        "urgency_reasoning": "308 users are currently blocked from accessing the platform, indicating a significant operational impact.",
         "kb_match_found": false,
         "kb_match_doc": null,
-        "kb_match_reasoning": "The error 'DEPENDENCY_UNAVAILABLE' is listed in the performance KB as a downstream service issue, not an SSO configuration issue. The SSO KB provided addresses group mapping, which does not match the specific 'downstream service unreachable' error code reported.",
+        "kb_match_reasoning": "The error 'DEPENDENCY_UNAVAILABLE' is listed in the performance KB as a downstream service issue, but the user's specific SSO configuration issue for new users does not match the 'Group Mapping' resolution provided in the authentication KB.",
         "recommended_team": "Tier 2 Support - CloudSync",
-        "draft_response": "Hello, thank you for reaching out. I am sorry to hear that 308 of your team members are currently unable to access CloudSync. Because you are receiving a 'DEPENDENCY_UNAVAILABLE' error, this indicates a connectivity issue with the downstream service rather than a standard SSO configuration error. I have escalated this to our Tier 2 CloudSync team to investigate the service reachability immediately. We will update you as soon as we have more information.",
+        "draft_response": "Hello, thank you for reaching out. I am sorry to hear that 308 of your team members are currently unable to access CloudSync. Given the 'DEPENDENCY_UNAVAILABLE' error, our engineering team needs to investigate the downstream service connectivity for your SSO integration immediately. I have escalated this to our Tier 2 CloudSync specialists as a priority. We will update you as soon as we have more information on the status of the service connection.",
         "_ticket_id": "TKT-10004",
         "_prompt_version": "triage-v1",
         "_retrieved_kb_candidates": [
@@ -63,7 +63,7 @@
         "kb_match_found=False, expected True"
       ],
       "judge_score": 1.0,
-      "judge_justification": "The agent correctly identified that the provided KB articles were not applicable to the specific issue, provided a professional and helpful response, and appropriately escalated the ticket.",
+      "judge_justification": "The agent correctly identified that no KB article provided a relevant solution for the specific webhook delivery failure, and the draft response was professional and appropriately escalated the issue.",
       "output": {
         "product_area": "WorkflowEngine",
         "issue_category": "Integration",
@@ -71,9 +71,9 @@
         "urgency_reasoning": "High volume of failed deliveries (7742) indicates a significant service disruption for the customer's integration pipeline.",
         "kb_match_found": false,
         "kb_match_doc": null,
-        "kb_match_reasoning": "The provided KB excerpts cover duplicate executions, common integration errors (like 403/404/IP whitelisting), and billing, but none address the specific failure of WorkflowEngine webhooks to Snowflake when the endpoint is confirmed reachable.",
+        "kb_match_reasoning": "The provided KB excerpts cover duplicate executions, general integration errors (like 403/404), and billing, but do not address the specific issue of webhook delivery failures to Snowflake when the endpoint is confirmed reachable.",
         "recommended_team": "Tier 2 Support - WorkflowEngine",
-        "draft_response": "Hello, thank you for reaching out. I am sorry to hear that your WorkflowEngine webhooks are failing to reach Snowflake. Given the high volume of failed deliveries, I have escalated this to our Tier 2 technical team for an immediate investigation into our delivery logs. Could you please confirm if you are seeing any specific error codes in the webhook logs, or if the requests are timing out entirely? We will update you as soon as we have more information.",
+        "draft_response": "Hello, thank you for reaching out. I am sorry to hear that your WorkflowEngine webhooks are failing to reach Snowflake. Given the high volume of failed deliveries, I have escalated this to our Tier 2 technical team for immediate investigation. Please keep the attached logs available, as our engineers may need to review them to identify the root cause of the delivery failure. We will update you as soon as we have more information.",
         "_ticket_id": "TKT-10069",
         "_prompt_version": "triage-v1",
         "_retrieved_kb_candidates": [
@@ -95,17 +95,17 @@
         "all rule checks passed"
       ],
       "judge_score": 1.0,
-      "judge_justification": "The agent correctly identified that no KB article provided a solution for data loss, and the draft response is professional, empathetic, and appropriately escalates the P1 issue.",
+      "judge_justification": "The agent correctly identified the urgency, escalated appropriately, and provided a highly relevant troubleshooting step from the KB that could potentially resolve or clarify the data loss issue.",
       "output": {
         "product_area": "WorkflowEngine",
         "issue_category": "Data Loss",
         "urgency": "P1",
-        "urgency_reasoning": "Customer reports loss of 2880 records in a production finance workflow, impacting business continuity.",
-        "kb_match_found": false,
-        "kb_match_doc": null,
-        "kb_match_reasoning": "The provided KB excerpts cover error handling configuration and authentication scopes, but do not address data loss or recovery procedures for missing records.",
+        "urgency_reasoning": "Customer reports significant data loss (approx. 2880 records) impacting critical business operations, meeting the criteria for a P1 incident.",
+        "kb_match_found": true,
+        "kb_match_doc": "products\\workflowengine.md > Error Handling",
+        "kb_match_reasoning": "The KB suggests checking the Dead-letter queue (DLQ) for failed executions, which is the first step in identifying if the missing data is trapped in an error state.",
         "recommended_team": "Tier 2 Support - WorkflowEngine",
-        "draft_response": "Hello, thank you for reaching out. I understand that you are experiencing missing data within your WorkflowEngine finance operations, and I recognize the urgency of this situation. I have escalated this ticket to our Tier 2 WorkflowEngine specialists for an immediate investigation into the missing records. We will begin by reviewing the execution logs and the dead-letter queue status. A member of the team will update you shortly.",
+        "draft_response": "Hello, thank you for reaching out. I understand the urgency regarding the missing records in your WorkflowEngine operations and have escalated this to our Tier 2 team for immediate investigation. In the meantime, please check the Dead-letter queue (DLQ) by navigating to Workflows \u2192 [workflow] \u2192 Execution History \u2192 Failed to see if the missing executions are captured there. We will update you as soon as we have more information.",
         "_ticket_id": "TKT-10088",
         "_prompt_version": "triage-v1",
         "_retrieved_kb_candidates": [
@@ -127,17 +127,17 @@
         "all rule checks passed"
       ],
       "judge_score": 1.0,
-      "judge_justification": "The agent correctly identified the relevant KB article, provided a professional and helpful response, and accurately directed the customer to the appropriate sales channel.",
+      "judge_justification": "The agent correctly identified the relevant KB article, provided a professional and helpful response, and accurately directed the customer to the appropriate sales process.",
       "output": {
         "product_area": "DataBridge Pro",
         "issue_category": "Billing",
         "urgency": "P3",
-        "urgency_reasoning": "This is a sales-qualified lead for an account expansion; while not a technical emergency, it requires timely attention to secure the upgrade.",
+        "urgency_reasoning": "This is a sales-related inquiry for an account upgrade, which is important but not an operational outage.",
         "kb_match_found": true,
         "kb_match_doc": "billing\\billing-and-plans.md > Enterprise upgrade",
         "kb_match_reasoning": "The KB explicitly outlines the process for Enterprise upgrades, including the requirement for a sales conversation.",
         "recommended_team": "Billing Team",
-        "draft_response": "Hello, thank you for reaching out to upgrade your DataBridge Pro plan. We are excited to support your growth. As you require Enterprise-level features such as SSO/SAML, dedicated TAM support, and custom SLAs, this process requires a conversation with our sales team to finalize your custom pricing and onboarding. Please navigate to Settings \u2192 Billing \u2192 Contact Sales in your dashboard to initiate this request, or let me know if you would like me to forward your details directly to your account representative.",
+        "draft_response": "Hello, thank you for reaching out regarding your interest in upgrading your DataBridge Pro account to an Enterprise plan. We are excited to support your growth. As Enterprise plans involve custom pricing, SLA negotiations, and the assignment of a dedicated TAM, this process requires a conversation with our sales team. You can initiate this by navigating to Settings \u2192 Billing \u2192 Contact Sales within your dashboard, or I can forward your request directly to our sales department to have them reach out to you within one business day. Please let me know how you would like to proceed.",
         "_ticket_id": "TKT-10011",
         "_prompt_version": "triage-v1",
         "_retrieved_kb_candidates": [
@@ -159,17 +159,17 @@
         "all rule checks passed"
       ],
       "judge_score": 1.0,
-      "judge_justification": "The agent correctly identified the error code, matched it to the relevant KB article, and provided a professional, accurate response that addresses the customer's issue.",
+      "judge_justification": "The agent correctly identified the error code, matched it to the relevant KB article, and provided a professional, accurate response that addresses the user's issue.",
       "output": {
         "product_area": "AnalyticsHub",
         "issue_category": "How-To",
         "urgency": "P3",
-        "urgency_reasoning": "The issue is a known limitation of the Starter plan rather than a system outage or bug.",
+        "urgency_reasoning": "The issue is a known limitation of the Starter plan's concurrent session policy rather than a system outage or bug.",
         "kb_match_found": true,
         "kb_match_doc": "troubleshooting\\authentication-sso.md > Concurrent Session Limit",
-        "kb_match_reasoning": "The error code SESSION_INVALID explicitly maps to the concurrent session limit documented in the provided KB.",
+        "kb_match_reasoning": "The error code SESSION_INVALID explicitly matches the concurrent session limit documentation provided.",
         "recommended_team": "Tier 1 Support",
-        "draft_response": "Hello, thank you for reaching out. The 'SESSION_INVALID' error you are encountering is due to the concurrent session limit on your current plan. As you are on the Starter plan, each user is limited to 1 concurrent session. Please ensure that you are signed out of any other devices or browser tabs before accessing the Exports module. If you require multiple concurrent sessions, you may want to consider upgrading to our Professional plan. Please let us know if you have any further questions.",
+        "draft_response": "Hello, thank you for reaching out. The 'SESSION_INVALID' error you are encountering is due to the concurrent session limit on your current Starter plan, which allows for 1 concurrent session per user. To resolve this, please ensure that other active sessions are signed out before accessing the Exports module. If you require multiple concurrent sessions, you may want to consider upgrading to our Professional plan. Please let us know if you have any further questions.",
         "_ticket_id": "TKT-10244",
         "_prompt_version": "triage-v1",
         "_retrieved_kb_candidates": [
@@ -386,9 +386,9 @@
         "urgency_reasoning": "High volume of failed deliveries (7742) indicates a significant service disruption for the customer's integration pipeline.",
         "kb_match_found": false,
         "kb_match_doc": null,
-        "kb_match_reasoning": "The provided KB excerpts cover duplicate executions, common integration errors (like 403/404/IP whitelisting), and billing, but none address the specific failure of WorkflowEngine webhooks to Snowflake when the endpoint is confirmed reachable.",
+        "kb_match_reasoning": "The provided KB excerpts cover duplicate executions, general integration errors (like 403/404), and billing, but do not address the specific issue of webhook delivery failures to Snowflake when the endpoint is confirmed reachable.",
         "recommended_team": "Tier 2 Support - WorkflowEngine",
-        "draft_response": "Hello, thank you for reaching out. I am sorry to hear that your WorkflowEngine webhooks are failing to reach Snowflake. Given the high volume of failed deliveries, I have escalated this to our Tier 2 technical team for an immediate investigation into our delivery logs. Could you please confirm if you are seeing any specific error codes in the webhook logs, or if the requests are timing out entirely? We will update you as soon as we have more information.",
+        "draft_response": "Hello, thank you for reaching out. I am sorry to hear that your WorkflowEngine webhooks are failing to reach Snowflake. Given the high volume of failed deliveries, I have escalated this to our Tier 2 technical team for immediate investigation. Please keep the attached logs available, as our engineers may need to review them to identify the root cause of the delivery failure. We will update you as soon as we have more information.",
         "_ticket_id": "TKT-10069",
         "_prompt_version": "triage-v1",
         "_retrieved_kb_candidates": [

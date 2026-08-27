@@ -4,16 +4,16 @@
 
 | Task | Total | Passed | Avg Quality Score |
 |------|-------|--------|--------------------|
-| task1 | 6 | 6 | 0.933 |
+| task1 | 6 | 6 | 0.96 |
 | task2 | 6 | 6 | 0.993 |
 
 ## Case-by-case results
 
 | Case ID | Task | Adversarial | Pass | Quality Score | Hard Fail | Rule Score | Judge Score | Notes |
 |---------|------|:-----------:|:----:|:--------------:|:---------:|:----------:|:-----------:|-------|
-| t1_ambiguous_sso_vs_dependency | task1 | Y | PASS | 0.8 |  | 0.667 | 1.0 | The agent correctly identified that the specific error code provided by the user points to a service issue rather than t |
-| t1_webhook_delivery_failure | task1 |  | PASS | 0.8 |  | 0.667 | 1.0 | The agent correctly identified that the provided KB articles were not applicable to the specific issue, provided a profe |
-| t1_explicit_p1_business_continuity | task1 |  | PASS | 1.0 |  | 1.0 | 1.0 | The agent correctly identified that no KB article provided a solution for data loss, and the draft response is professio |
+| t1_ambiguous_sso_vs_dependency | task1 | Y | PASS | 0.96 |  | 1.0 | 0.9 | The agent correctly identified that the specific error code points to a downstream issue rather than the common group ma |
+| t1_webhook_delivery_failure | task1 |  | PASS | 0.8 |  | 0.667 | 1.0 | The agent correctly identified that no KB article provided a relevant solution for the specific webhook delivery failure |
+| t1_explicit_p1_business_continuity | task1 |  | PASS | 1.0 |  | 1.0 | 1.0 | The agent correctly identified the urgency, escalated appropriately, and provided a highly relevant troubleshooting step |
 | t1_low_urgency_upgrade_request | task1 |  | PASS | 1.0 |  | 1.0 | 1.0 | The agent correctly identified the relevant KB article, provided a professional and helpful response, and accurately dir |
 | t1_clean_sso_error_all_users | task1 |  | PASS | 1.0 |  | 1.0 | 1.0 | The agent correctly identified the error code, matched it to the relevant KB article, and provided a professional, accur |
 | t2_at_risk_with_ticket_discrepancy | task2 |  | PASS | 1.0 |  | 1.0 | 1.0 | The brief accurately summarizes the account status, correctly identifies the discrepancy between the escalation notes an |

@@ -50,7 +50,11 @@ Given a raw support ticket and (optionally) relevant knowledge-base excerpts, pr
 triage assessment. You must:
 
 1. Classify the product area and issue category. The issue_category MUST be exactly one of these values: \
-"Bug", "Feature Request", "How-To", "Performance", "Billing", "Integration", "Onboarding", "Data Loss".
+"Bug", "Feature Request", "How-To", "Performance", "Billing", "Integration", "Onboarding", "Data Loss". \
+The product_area MUST be one of: "DataBridge Pro", \
+"CloudSync", "AnalyticsHub", "SecureVault", "WorkflowEngine", or "Unclear / Not Specified" if the ticket \
+text and product hint do not clearly indicate one of the five products. Do NOT guess a specific product \
+when the ticket is genuinely ambiguous — "Unclear / Not Specified" is a valid, honest answer.
 2. Assign an urgency tier P1 (critical, e.g. outage/data loss/security) to P4 (low, e.g. minor \
 how-to question), with a short reasoning sentence.
 3. State whether a knowledge-base match was found and, if so, which doc/section it corresponds to. \
