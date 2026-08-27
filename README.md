@@ -185,16 +185,29 @@ python triage.py TKT-10002
 
 The command loads the ticket from `data/tickets.json`, retrieves relevant KB sections, calls the model and prints the structured triage result.
 
-The same functionality can also be used directly:
+Result:
 
-```python
-from triage import triage_ticket
+```bash
+Triaging: TKT-10002 — Webhook from CloudSync not reaching Snowflake
 
-result = triage_ticket({
-    "subject": "Example support issue",
-    "body": "Customer description of the problem",
-    "product": "CloudSync"
-})
+{
+  "product_area": "CloudSync",
+  "issue_category": "Integration",
+  "urgency": "P2",
+  "urgency_reasoning": "High volume of failed deliveries (9175) indicates a significant service disruption for a business-critical integration.",
+  "kb_match_found": false,
+  "kb_match_doc": null,
+  "kb_match_reasoning": "The provided KB excerpts cover billing, workflow deduplication and general integration errors, but none address the specific failure of CloudSync webhooks to Snowflake.",
+  "recommended_team": "Tier 2 Support - CloudSync",
+  "draft_response": "Hello, thank you for reaching out. I am sorry to hear that your CloudSync webhooks are failing to reach Snowflake. Given the high volume of failed deliveries, I have escalated this to our Tier 2 CloudSync team for an immediate investigation. Please keep the attached logs available, as our engineers may need to review specific error codes from those failed attempts. We will update you as soon as we have more information.",
+  "_ticket_id": "TKT-10002",
+  "_prompt_version": "triage-v1",
+  "_retrieved_kb_candidates": [
+    "billing\\billing-and-plans.md > How Seat Billing Works",
+    "products\\workflowengine.md > Duplicate workflow executions",
+    "troubleshooting\\performance-and-integrations.md > Common Integration Errors"
+  ]
+}
 ```
 
 ---
@@ -259,6 +272,44 @@ The evaluation harness runs repeated calls to verify that the resulting outputs 
 
 ```bash
 python account_summary.py ACC-3336
+```
+Result:
+```bash
+Summarizing: ACC-3336
+
+{
+  "account_id": "ACC-3336",
+  "company": "Omni Consumer Products",
+  "executive_summary": "Omni Consumer Products is currently flagged as 'At Risk' with declining usage trends and a significant discrepancy between internal escalation notes and actual ticket history. While escalation notes report three P1 tickets in the last 30 days, the system shows only one P2 ticket regarding DataBridge Pro performance. The account is currently under-utilizing licensed seats, with 152 seats inactive.",
+  "open_risks": [
+    {
+      "risk": "Discrepancy between reported P1 escalation volume and actual ticket history.",
+      "source": "escalation_notes",
+      "ticket_id": null,
+      "quote": null
+    },
+    {
+      "risk": "Customer is actively considering a competing vendor evaluation.",
+      "source": "escalation_notes",
+      "ticket_id": null,
+      "quote": null
+    },
+    {
+      "risk": "Performance degradation in DataBridge Pro impacting 198 users.",
+      "source": "ticket",
+      "ticket_id": "TKT-10293",
+      "quote": "Page loads are taking 119+ seconds and API operations are timing out."
+    }
+  ],
+  "talking_points": [
+    "Address the discrepancy regarding P1 ticket volume to ensure alignment on support experience.",
+    "Discuss the specific performance bottlenecks in DataBridge Pro and provide a technical roadmap for stability.",
+    "Review the current seat utilization gap and identify barriers to adoption for the 152 inactive users.",
+    "Directly address the threat of a competing vendor evaluation and identify the specific pain points driving this consideration."
+  ],
+  "_prompt_version": "account-summary-v1",
+  "_tickets_in_window": 1
+}
 ```
 
 ---
