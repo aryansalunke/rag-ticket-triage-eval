@@ -15,6 +15,11 @@ The project implements:
 No external customer data or external knowledge sources are used.
 
 ---
+## Loom Walkthrough
+
+[Watch the walkthrough](https://www.loom.com/share/0bda0bef2b8940dba5846a40a376ff5f) — code overview, live demo of Tasks 1 & 2, and eval results (17:18).
+
+---
 
 ## Architecture
 
